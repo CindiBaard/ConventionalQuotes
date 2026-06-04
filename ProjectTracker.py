@@ -233,12 +233,10 @@ TRACKER_ADJ_FILE = os.path.join(BASE_DIR, "ProjectTrackerPP_Cleaned_NA.csv")
 DIGITALPREPROD_FILE = os.path.join(BASE_DIR, "DigitalPreProd.csv")
 COMBINATIONS_FILE = os.path.join(BASE_DIR, "TubeAndCapCombinations.csv")
 
-# FIX: Removed the "ProjectTracker/" prefix directory
-TRIALS_FILE_CURRENT = "Merged_Weekly_Trackers_Layout_Preserved.csv" 
+#  FIX: Changed from "ProjectTracker/..." to an explicit BASE_DIR join at root
+TRIALS_FILE_CURRENT = os.path.join(BASE_DIR, "Merged_Weekly_Trackers_Layout_Preserved.csv")
 
-SUBMISSIONS_FILE = "Submissions_History.parquet"
-TRACKER_FILE_ID = "1LA9F5mD67vR9yYKqQ39CS-tAZ9QgCgn5KBWaY_RfFKM"
-MOULD_ASSETS = "1NoA6JvnxkqCpeBF8OZNcrdWhD2SF7umM7lPBVyWDoT8"
+SUBMISSIONS_FILE = os.path.join(BASE_DIR, "Submissions_History.parquet")
 
 # --- 2. FIXED DESIRED ORDER ---
 DESIRED_ORDER = [
@@ -1011,7 +1009,7 @@ if tab_nav == "🔍 Search & Edit":
                             d_val = d_parsed.date() if pd.notnull(d_parsed) else None
                         except:
                             d_val = None
-                        d_input = st.date_input(col, value=d_val, key=f"ed_status_{col}", placeholder="YYYY/MM/DD")
+                        d_input = st.date_input(col, value=d_val, key=f"date_{col}")
                         updated_vals[col] = d_input.strftime("%d/%m/%Y") if d_input else ""
                     else:
                         updated_vals[col] = st.text_input(col, value=cur_val, key=f"txt_status_{col}")
